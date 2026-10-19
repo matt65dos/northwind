@@ -15,6 +15,7 @@ const rawJSON = express.raw({ type: "application/json", limit: "1mb" });
 
 // it's important that you don't parse the webhook event data, it should be in the raw format
 app.post("/webhooks/clerk", rawJSON, (req, res) => {
+	console.log('APP--clerkWebhookHandler');
 	clerkWebhookHandler(req, res);
 });
 
