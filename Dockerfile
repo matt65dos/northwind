@@ -18,8 +18,7 @@ RUN npm install --no-audit --no-fund \
 FROM node:22-bookworm-slim AS backend-build
 WORKDIR /app
 COPY backend/ ./
-ARG DATABASE_URL
-ENV DATABASE_URL=$DATABASE_URL
+ENV DATABASE_URL="postgresql://placeholder:placeholder@localhost:5432/placeholder"
 RUN npm install --no-audit --no-fund \
   && npm run build
 
