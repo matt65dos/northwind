@@ -18,8 +18,6 @@ RUN npm install --no-audit --no-fund \
 FROM node:22-bookworm-slim AS backend-build
 WORKDIR /app
 COPY backend/ ./
-ARG DATABASE_URL
-ENV DATABASE_URL=$DATABASE_URL
 RUN npm install --no-audit --no-fund \
   && npm run build
 
