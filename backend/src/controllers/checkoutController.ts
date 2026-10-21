@@ -25,6 +25,7 @@ export async function createCheckout(req: Request, res: Response, next: NextFunc
 	try {
 		// Check is authenticated
 		const { userId, isAuthenticated } = getAuth(req);
+		console.log('CHECK====> userId ', userId);
 		if (!userId || !isAuthenticated) {
 			res.status(401).json({ error: "Unauthorized" });
 			return;
