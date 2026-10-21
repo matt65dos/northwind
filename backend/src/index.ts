@@ -9,7 +9,6 @@ import { clerkMiddleware } from "@clerk/express";
 import { clerkWebhookHandler } from "./webhooks/clerk";
 import { getEnv } from "./lib/env";
 import keepAliveCron from "./lib/cron";
-import { meRouter } from "./routes/meRouter";
 import productsRouter from "./routes/productsRouter";
 import streamRouter from "./routes/streamRouter";
 import checkoutRouter from "./routes/checkoutRouter";
@@ -17,6 +16,7 @@ import { polarWebhookHandler } from "./webhooks/polar";
 import { sentryClerkUserMiddleware } from "./middleware/sentryClerkUser";
 import adminRouter from "./routes/adminRouter";
 import orderRouter from "./routes/orderRouter";
+import meRouter from "./routes/meRouter";
 
 const env = getEnv();
 const app = express();
