@@ -10,6 +10,7 @@ import ProductDetailPage from "./pages/ProductDetailPage.jsx";
 import OrderSummaryPage from "./pages/OrderSummaryPage.jsx";
 import OrderDetailsPage from "./pages/OrderDetailsPage.jsx";
 import OrderChatPage from "./pages/OrderChatPage.jsx";
+import OrderVideoPage from "./pages/OrderVideoPage.jsx";
 
 function App() {
     const { isLoaded, isSignedIn } = useAuth();
@@ -22,8 +23,15 @@ function App() {
                 <Route path="/" element={<HomePage />} />
                 <Route path="/cart" element={<CartPage />} />
                 <Route path="/product/:slug" element={<ProductDetailPage />} />
-                <Route path="/orders" element={isSignedIn ? <OrdersPage /> : <Navigate to={"/"} replace />} />
+                <Route
+                    path="/orders"
+                    element={isSignedIn ? <OrdersPage /> : <Navigate to={"/"} replace />}
+                />
                 <Route path="/checkout/return" element={<CheckoutReturnPage />} />
+                <Route
+                    path="/orders/:id/call"
+                    element={isSignedIn ? <OrderVideoPage /> : <Navigate to={"/"} replace />}
+                />
 
                 {/*  NESTED ROUTES  */}
                 <Route path="/orders/:id" element={<OrderDetailsPage />}>
