@@ -8,7 +8,8 @@
     "build": "tsc",
     "start": "node --import ./src/instrument.ts dist/index.js",
     "db:push": "drizzle-kit push",
-    "db:studio": "drizzle-kit studio"
+    "db:studio": "drizzle-kit studio",
+    "db:seed": "tsx scripts/seed.ts"
   },
   "keywords": [],
   "type": "commonjs",
